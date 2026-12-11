@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Redesign Prototype A2</title>
+
+    <!--Plus Jakarta Sans Font Link-->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!--The two preconnect lines tell the broswer to open the connection to Google fonts quicker-->
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!--Added Bootstrap 5.3 CSS-->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-black text-white">
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+    <!--Mobile Hamburg-->
+    <header class="topbar d-lg-none p-3 d-flex align-items-center gap-3 bg-dark">
+        <button class="btn btn-dark" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation menu">☰</button>
+        <strong>Your Library</strong>
+    </header>
+
+    <div id="layout" class="d-flex min-vh-100">
+
+        <!--Left Sidebar-->
+        <nav id="sidebar" class="offcanvas-lg offcanvas-start sidebar p-3 bg-body-tertiary">
+            <div class="offcanvas-header d-lg-none">
+                <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
+            </div>
+            <div class="offcanvas-body flex-column w-100">
+
+                <!--LOGO Spotify first attempt For EDUCATIONAL purposes only-->
+
+                <div class="logo mb-3">
+                    <a href="#" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+                        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!--Main Nav-->
+
+                <ul class="nav flex-column mb-4">
+                    <li><a href="#" class="nav-link px-0 text-white fw-semibold">Home</a></li>
+                    <li><a href="#" class="nav-link px-0 text-secondary">Search</a></li>
+                </ul>
+
+                <!--Library Header-->
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="nav-heading fw-bold">Your Library</span>
+                    
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" id="sidebarCollapseBtn" class="btn btn-sm btn-dark d-none d-lg-inline-flex" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar" title="Collapse sidebar">
+                            <i data-lucide="panel-left-close"></i>
+                        </button>
+
+                        <button type="button" class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#createModal" aria-label="Create playlist  (not implemented in prototype)" title="Create playlist - not implemented in prototype" disabled>+</button>
+                    </div>
+                </div>
+                <p class="small text-secondary mb-3">Pinned Playlists</p>
+
+            <div class="sidebar-actions">
+                <button type="button" id="customiseSidebarBtn" class="btn btn-outline-light btn-sm" aria-expanded="false" aria-controls="sidebarCustomisePanel">
+                    <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+                </button>
+
+                <span class="sidebar-more-icon" aria-hidden="true">
+                    <i data-lucide="ellipsis"></i>
+                </span>
+            
+            <div id="sidebarCustomisePanel" hidden>
+                <label for="sidebarPinnedLimitInput" class="form-label">
+                    Sidebar Pinned Limit
+                </label>
+
+                <label for="sidebarArtworkSize" class="form-label mt-3">
+                    Playlist Artwork Size
+                </label>
+
+                <select id="sidebarArtworkSize" class="form-select">
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+
+                <input type="number" id="sidebarPinnedLimitInput" class="form-control">
+                <button type="button" id="reorderPlaylistsBtn" class="btn btn-outline-light btn-sm w-100 mt-3">
+                    <i data-lucide="grip-vertical" aria-hidden="true"></i>
+                    Reorder Playlists
+                </button>
+
+                </div>
+            </div>
+
+                <!-- 3 Stacked Pinned Squares or cards... for now.-->
+                 <div id="sidebarPinnedList" class="d-flex flex-column gap-3">
+                    <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                    <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                    <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                 </div>
+
+                 <!-- Mobile Library Categories-->
+                  <div class="mt-4" id="mobileLibraryCategories">
+
+                    <button type="button" class="btn text-white w-100 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" data-bs-target="#mobilePlaylistsContent" aria-expanded="false" aria-controls="mobilePlaylistsContent">
+                        <span class="d-flex align-items-center gap-2">
+                        <i data-lucide="list-music" aria-hidden="true"></i>
+                            Other Pinned Playlists
+                        </span>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+
+                    <div id="mobilePlaylistsContent" class="collapse">
+                        <div id="mobilePlaylistsList" class="d-flex flex-column gap-2 py-2">
+
+                        </div>
+                    </div>
+                  </div>
+
+                  <!-- Mobile Artists Dropdown-->
+                   <div class="d-lg-none mt-3" id="mobileArtistsCategory">
+                    <button type="button" class="btn text-white w-100 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" data-bs-target="#mobileArtistsContent" aria-expanded="false" aria-controls="mobileArtistsContent">
+                        <span class="d-flex align-items-center gap-2">
+                            <i data-lucide="users" aria-hidden="true"></i>
+                            Artists
+                        </span>
+                        <i data-lucide="chevron-down" aria-hidden="true"></i>
+                    </button>
+
+                    <div id="mobileArtistsContent" class="collapse">
+                        <div id="mobileArtistsList" class="d-flex flex-column gap-2 py-2"></div>
+                    </div>
+                   
+                </div>
+
+                <!-- Mobile Albums Dropdown-->
+
+                <div class="d-lg-none mt-3" id="mobileAlbumsCategory">
+                    <button type="button" class="btn text-white w-100 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" data-bs-target="#mobileAlbumsContent" aria-expanded="false" aria-controls="mobileAlbumsContent">
+                        <span class="d-flex align-items-center gap-2">
+                            <i data-lucide="disc-3" aria-hidden="true"></i>
+                            Albums
+                        </span>
+
+                        <i data-lucide="chevron-down" aria-hidden="true"></i>
+                    </button>
+
+                    <div id="mobileAlbumsContent" class="collapse">
+                        <div id="mobileAlbumsList" class="d-flex-column gap-2 py-2"></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div id="sidebarResizeHandle" class="sidebar-resize-handle d-none d-lg-block" role="separator" aria-label="Resize Your Library sidebar" aria-orientation="vertical" tabindex="0" aria-controls="sidebar" aria-valuemin="240" aria-valuemax="520" aria-valuenow="320"></div>
+
+        <!--Main Content-->
+
+        <main id="main" class="flex-grow-1 p-4 bg-dark">
+            <h1 class="h3 fw-bold mb-3">Your Library</h1>
+            
+            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-4">
+                <div class="d-flex gap-4 small fw-semibold">
+                    <a href="#" class="text-white text-decoration-none link-offset-3" data-filter="all">All</a>
+                    <a href="#" class="text-secondary text-decoration-none" data-filter="playlists">Playlists</a>
+                    <a href="#" class="text-secondary text-decoration-none" data-filter="artists">Artists</a>
+                    <a href="#" class="text-secondary text-decoration-none" data-filter="albums">Albums</a>
+                </div>
+
+                <!--Single Search Input + Button-->
+                <div class="d-flex align-items-center gap-2">
+                    <input type="text" id="librarySearchInput" class="form-control form-control-sm d-none" placeholder="Search library...">
+                    <button id="searchToggleBtn" class="btn btn-sm text-white p-0" aria-label="Search library">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Section 2: Recently Played (The Six Squares)-->
+            <section class="mb-4" data-category="albums">
+                <h2 class="h6 fw-semibold mb-3 d-flex align-items-center gap-2">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Recently Played
+                </h2>
+                <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3">
+                    <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                    </div>
+                    <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                    </div>
+                    <div class="col">
+                        <div class="col ratio ratio-1x1 bg-secondary rounded-1"></div>
+                    </div>
+                    <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                    </div>
+                    <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                    </div>
+                    <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <!-- Section 3: Playlists-->
+            <section id="playlists" class="mb-4" data-category="playlists">
+                <h2 class="h6 fw-semibold mb-3">Playlists</h2>
+                <div id="allPlaylistsList" class="d-flex flex-column gap-2">
+
+                </div>
+            </section>
+
+            <!-- Section 4: Your Artists (The 6 circles)-->
+            <section data-category="artists" data-category="artists">
+                <h2 class="h6 fw-semibold mb-3">Your Artists</h2>
+                <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3">
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                </div>
+               
+            </section>
+
+             
+        </main>
+
+    </div>
+
+      
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+      <!-- Lucide Icons -->
+      <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+      <!-- SortableJS for playlist drag-and-drop -->
+      <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+
+      <!-- Main JS-->
+      <script src="script.js"></script>
+      <script src="https://open.spotify.com/embed/iframe-api/v1"></script>
+</body>
+</html>

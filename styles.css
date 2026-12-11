@@ -1,0 +1,459 @@
+:root, [data-bs-theme="dark"] {
+    --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
+    --bs-body-bg: #000000;
+    --bs-body-color: #ffffff;
+
+    /* Custom Spotify Palette */
+
+    --sp-black: #000000;
+    --sp-sidebar: #121212;
+    --sp-main: #181818;
+    --sp-card: #242424;
+    --sp-card-hover: #2a2a2a;
+    --sp-green: #1db954;
+    --sp-text-muted: #b3b3b3;
+}
+
+body {
+    background-color: var(--sp-black);
+    color: var(--bs-body-color);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .fw-bold {
+    letter-spacing: -0.02em;
+}
+
+/* Accessibility Skip Link */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    background-color: var(--sp-green);
+    color: #000000;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 50rem;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* 4. Main Content */
+
+#main {
+    background: linear-gradient(180deg, #222222 0%, var(--sp-main) 220px);
+    padding-bottom: 8rem !important;
+}
+
+#main .border-bottom a {
+    transition: color 0.15s ease;
+}
+
+/*Filter links (All, playlists, artists, abums) */
+
+#main .border-bottom a:hover {
+    color: #ffffff !important;
+}
+
+/* 5. Cards & hover effect */
+
+.media-card {
+    display: block;
+    border: 0;
+    padding: 0;
+    color: #fff;
+}
+
+#sidebar {
+  width: min(85vw, 320px);
+  background-color: var(--sp-sidebar)  !important; /*This is to bypass Bootstrap's default color. */
+  border-right: 1px solid #282828;
+  padding-bottom: 8rem !important;
+}
+
+@media (min-width: 992px) {
+    #sidebar {
+        width: 320px;
+        min-width: 240px;
+        max-width: 520px;
+        flex-shrink: 0;
+    }
+
+    .sidebar-resize-handle {
+        width: 6px;
+        flex-shrink: 0;
+        cursor: col-resize;
+        background-color: transparent;
+        touch-action: none;
+    }
+
+    .sidebar-resize-handle:hover,
+    .sidebar-resize-handle:focus-visible {
+        background-color: var(--sp-green);
+    }
+}
+
+#sidebar .nav-link {
+    color: var(--sp-text-muted);
+    transition: color 0.15s ease;
+}
+
+#sidebar .nav-link:hover,
+#sidebar .nav-link.active {
+    color: #ffffff !important;
+}
+
+#sidebar .btn-dark {
+    background: transparent;
+    border: none;
+    color: var(--sp-text-muted);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.25rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#sidebar .btn-dark:hover {
+    background-color: var(--sp-card);
+    color: #ffffff;
+}
+
+#sidebar .ratio, #main .ratio {
+    background-color: var(--sp-card) !important;
+    border-radius: 8px !important;
+    transition: background-color 0.2s ease, transform 0.2 ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Playlist name shown along the bottom of each title (fades dark so text stays readable) */
+.title-label {
+    display: flex;
+    align-items: flex-end;
+    padding: .75rem;
+    font-weight: 700;
+    font-size: .85rem;
+    text-align: left;
+    color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0) 55%);
+}
+
+.title-label.centered {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: none;
+}
+
+#sidebar .sidebar-title {
+    background-image: linear-gradient(135deg, #1db954, #191414);
+}
+
+/* Mobile Library Collapsible Pinned List */
+
+.text-spotify {
+    color: var(--sp-green);
+}
+
+.lib-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid #353;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo svg {
+    fill: #fcfcfc; 
+    transition: opacity .2s !important;
+    transition: fill .2s, transform .2s
+}
+
+.logo a:hover svg,
+.logo a:focus-visible svg {
+    fill: #fff;
+    transform: scale(1.1);
+    opacity: .7;
+}
+
+/* Sidebar Playlist Artwork */
+
+.sidebar-playlist-artwork {
+    width: 96px;
+    flex-shrink: 0;
+    height: 96px;
+    background-color: var(--sp-card);
+    border-radius: 8px;
+}
+
+.sidebar-playlist-artwork.artwork-small {
+    width: 40px;
+    height: 40px;
+}
+
+.sidebar-playlist-artwork.artwork-medium {
+    width: 64px;
+    height: 64px;
+}
+
+.sidebar-playlist-artwork.artwork-large {
+    width: 96px;
+    height: 96px;
+}
+
+#customiseSidebarBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    color: var(--sp-text-muted);
+    background-color: transparent;
+    transition: background-color 0.2s, color 0.2s;
+    width: fit-content;
+    align-self: flex-end;
+}
+
+#sidebarCustomisePanel {
+    position: absolute;
+    width: 220px;
+    right: 0;
+    z-index: 1050;
+    background-color: var(--sp-card);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    top: 100%;
+}
+
+#customiseSidebarBtn:hover {
+    background-color: var(--sp-card-hover);
+    color: white;
+}
+
+#customiseSidebarBtn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    min-height: 36px;
+}
+
+.sidebar-more-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    color: var(--sp-text-muted);
+}
+
+.sidebar-more-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+@media (max-width: 767.98px) {
+    #mainPinnedList > div {
+        width: 50%;
+    }
+
+    #mainPinnedList .ratio {
+        --bs-aspect-ratio: 100%;
+    }
+}
+
+.playlist-drag-handle {
+    cursor: grab;
+    color: var(--sp-text-muted);
+    display: flex;
+    align-items: center;
+}
+
+.playlist-drag-handle:active {
+    cursor: grabbing;
+}
+
+.playlist-drag-handle:hover {
+    color: white;
+}
+
+.playlist-list-item {
+    background-color: var(--sp-card);
+    cursor: pointer;
+    min-height: 56px;
+}
+
+.playlist-list-item:hover {
+    background-color: var(--sp-card-hover);
+}
+
+.playlist-list-artwork {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background-color: #333;
+    border-radius: 4px;
+}
+
+.playlist-context-menu[hidden] {
+    display: none;
+}
+
+.playlist-pin-option {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.playlist-pin-option:hover {
+    background-color: var(--sp-card-hover);
+}
+
+/* Main pinned playlist cards - desktop */
+
+@media(min-width: 768) {
+    #mainPinnedList .ratio {
+        max-height: 150px;
+    }
+}
+
+/* Sidebar pinned indicator */
+
+#sidebarPinnedList .lucide-pin {
+    width: 12px;
+    height: 12px;
+    color: var(--sp-green);
+}
+
+#sidebarPinnedList .min-width-0 {
+    min-width: 0;
+}
+
+/* Desktop Collapsible Sidebar */
+
+@media (min-width: 992px) {
+    #sidebar.sidebar-collapsed {
+        flex: 0 0 120px !important;
+        width: 120px !important;
+        min-width: 120px !important;
+        max-width: 120px !important;
+    }
+
+    /* Stack the collapse and create buttons vertically */
+
+    #sidebar.sidebar-collapsed #sidebarCollapseBtn {
+        margin: 0 auto;
+    }
+
+    #sidebar.sidebar-collapsed .nav-heading + div {
+        flex-direction: column;
+        align-items: center !important;
+        width: 100%;
+        gap: 8px !important;
+    }
+
+    /* Hide playlist information when sidebar is collapsed */
+    #sidebar.sidebar-collapsed #sidebarPinnedList > div > div:not(.sidebar-playlist-artwork) {
+        display: none !important;
+    }
+
+    /* Hide navigation and unnecessary controls in collapsed mode */
+    #sidebar.sidebar-collapsed .nav,
+    #sidebar.sidebar-collapsed .nav-heading,
+    #sidebar.sidebar-collapsed .sidebar-actions,
+    #sidebar.sidebar-collapsed .logo,
+    #sidebar.sidebar-collapsed .offcanvas-body > p {
+    display: none !important;
+    }
+}
+
+/* Compact playlist artwork */
+@media (min-width: 992px) {
+
+    #sidebar.sidebar-collapsed .sidebar-playlist-artwork {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+}
+
+/* Hide text and extra controls when collapsed */
+
+#sidebar.sidebarcollapsed .logo,
+#sidebar.sidebarcollapsed .nav-heading,
+#sidebar.sidebarcollapsed .sidebar-actions,
+#sidebar.sidebarcollapsed .sidebar-more-icon,
+#sidebar.sidebarcollapsed .nav-link,
+#sidebar.sidebarcollapsed .sidebarPinnedLabel,
+#sidebar.sidebarcollapsed #sidebarPinnedList .min-width-0 {
+    display: none !important;
+}
+
+/*Centre playlist artwork */
+#sidebar.sidebar-collapsed #sidebarPinnedList > div {
+    justify-content: center;
+}
+
+/* Other Pinned Playlist Artwork */
+
+.mobile-playlist-artwork {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+
+/* Hide library dropdowns when desktop sidebar is collapsed */
+@media (min-width: 992px) {
+    #sidebar.sidebar-collapsed #mobileLibraryCategories {
+        display: none;
+    }
+}
+
+/* Mobile Artist Artwork */
+
+.mobile-artist-artwork {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    background-color: var(--sp-card);
+    border-radius: 50%;
+}
+
+/* Mobile Album Artwork */
+
+.mobile-album-artwork {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
