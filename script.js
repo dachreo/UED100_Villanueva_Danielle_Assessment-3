@@ -368,9 +368,46 @@ function renderMobilePlaylists() {
            .addClass("text-white small text-truncate")
            .text(playlist.name);
 
-           playlistRow.append(artwork, playlistName);
+            const menuButton = $("<button>")
+             .attr({
+                type: "button",
+                "aria-label": `More options for ${playlist.name}`
+             })
+             .addClass("btn text-white ms-auto")
+             .html('<i data-lucide="ellipsis"></i>');
+
+           const menu = $("<div>")
+             .addClass("playlist-context-menu")
+             .prop("hidden", true);
+
+             const pinOption = $("<button>")
+              .attr("type", "<button>")
+              .addClass("playlist-pin-option d-flex align-items-center gap-2")
+              .text(playlist.pinned ? "Unpine playlist" : "Pin playlist");
+
+            
+           menu.append(pinOption);
+
+
+           menuButton.on("click", function(event) {
+            event.stopPropagation();
+
+            const isHidden = menu.prop("hidden");
+
+            menu.prop("hidden", !isHidden);
+            menuButton.attr("aria-expanded", String(isHidden));
+           });
+
+           pinOption.on("click", function (event) {
+            event.stopPropagation();
+
+            togglePlaylistPin(playlist.id);
+           });
+           playlistRow.append(artwork, playlistName, menuButton, menu);
            mobileList.append(playlistRow);
     });
+    
+    lucide.createIcons();
 }
 
 // Render Mobile Artists

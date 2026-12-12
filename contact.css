@@ -1,10 +1,12 @@
 /* Contact page */
 
-body {
+body.contact-page {
     background: var(--sp-sidebar);
     color: #ffffff;
     font-family: "Plus Jakarta Sans", sans-serif;
     min-height: 100vh;
+    padding: 0;
+    max-width: none;
 }
 
 /* Navigation */
