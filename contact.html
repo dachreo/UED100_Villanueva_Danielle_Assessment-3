@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="contact.css">
 </head>
-<body>
+<body class="contact-page">
 
     <header>
         <nav aria-label="Main navigation">
@@ -23,9 +23,9 @@
         <p>Have feedback about your library experience? Let us know.</p>
 
         <form id="contactForm">
-            <div>
-                <label for="contactName">Your Name</label>
-                <input type="text" id="contactName" name="name" required>
+            <div class="mb-3">
+                <label for="contactName" class="form-label">Full Name</label>
+                <input type="text" id="contactName" name="name" class="form-control" min-length="2" maxlength="50" pattern="[A-Za-z]+" title="Please use letters and spaces only." required>
             </div>
 
             <div class="mb-3">
@@ -38,7 +38,7 @@
                 <textarea rows="4" name="message" id="contactMessage" class="form-control" required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-success w100">Send Feedback</button>
+            <button type="submit" class="btn btn-success w-100">Send Feedback</button>
             <p id="formMessage" role="status" class="mt-3 text-center"></p>
         </form>
     </main>

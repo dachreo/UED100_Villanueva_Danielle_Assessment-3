@@ -25,3 +25,73 @@ header nav a {
     font-weight: 600;
 }
 
+header nav a:hover {
+    color: #ffffff;
+}
+
+/* Contact card */
+
+.contact-page {
+    max-width: 550px;
+    background-color: var(--sp-main);
+    padding: 40px;
+    border-radius: 16px;
+}
+
+.contact-page .form-control {
+    background-color: var(--sp-card);
+    color: #ffffff;
+}
+
+.contact-page .form-control:focus {
+    background-color: var(--sp-card);
+    color: #ffffff;
+    border: 1px solid #245353;
+    padding: 12px 16px;
+}
+
+/* Spotify green button */
+
+.contact-page .btn-success {
+    background-color: var(--sp-green);
+    border: none;
+    color: black;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 999px;
+}
+
+.contact-page .btn-success:hover {
+    background-color: var(--sp-green);
+    color: black;
+}
+
+/* COnfirmation message */
+
+#formMessage {
+    color: var(--sp-green);
+    font-size: 14px;
+}
+
+/* Center the contact page */
+
+.contact-page main {
+    width: calc(100% - 32px);
+    max-width: 720px;
+    margin: 60px auto;
+    padding: 48px !important;
+    background-color: var(--sp-main);
+    border-radius: 16px;
+}
+
+@media (max-width: 576px) {
+    .contact-page main {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+        padding: 24px !important;
+    }
+
+    .contact-page main h1 {
+        font-size: 26px;
+    }
+}
