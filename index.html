@@ -200,7 +200,7 @@
                 <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3">
                     <div class="col">
                         <div class="ratio ratio-1x1">
-                            <img src="assets/images/Album2-unsplash.jpg" alt="So Close To What">
+                            <img src="assets/images/so-close-to-what.png" alt="So Close To What by Tate McRae">
                         </div>
                     </div>
                     <div class="col">
@@ -210,11 +210,13 @@
                     </div>
                     <div class="col">
                         <div class="col ratio ratio-1x1">
-                            <img src="assets/images/Album3-unsplash.jpg" alt="Taylor Swift 1999">
+                            <img src="assets/images/Album3-unsplash.jpg" alt="1999 by Taylor Swift">
                         </div>
                     </div>
                     <div class="col">
-                        <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
+                        <div class="ratio ratio-1x1">
+
+                        </div>
                     </div>
                     <div class="col">
                         <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
@@ -264,6 +266,24 @@
         </main>
 
     </div>
+
+    <footer class="now-playing-bar">
+        <div class="now-playing-track">
+            <img src="assets/images/so-close-to-what.png" alt="" class="now-playing-artwork">
+            <div class="now-playing-info">
+                <strong>Greenlight</strong>
+                <p>Tate McRae</p>
+            </div>
+        </div>
+        <div class="now-playing-controls">
+            <button type="button" id="playPauseBtn" aria-label="Play audio">
+                <i data-lucide="play" aria-hidden="true"></i>
+            </button>
+        </div>
+        <audio id="audioPlayer" preload="metadata">
+            <source src="assets/audio/Greenlight_Tate McRae_So_Close_To_What.mp3" type="audio/mpeg">
+        </audio>
+    </footer>
 
       
       <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

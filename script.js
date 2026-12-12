@@ -738,3 +738,16 @@ $("[data-filter]").on("click", function () {
 
     });
 });
+
+// Now Playing - Play/Pause functionality
+
+const audioPlayer = document.getElementById("audioPlayer");
+const playPauseBtn = document.getElementById("playPauseBtn");
+
+playPauseBtn.addEventListener("click", () => {
+    if(audioPlayer.paused) {
+        audioPlayer.play(); 
+    } else {
+        audioPlayer.pause();
+    }
+});

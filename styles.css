@@ -458,8 +458,56 @@ h1, h2, h3, .fw-bold {
     flex-shrink: 0;
 }
 
+/* Playlist artowkr images */
+
 .album-artwork {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+}
+
+/* Now Playing Bar */
+
+.now-playing-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--sp-black);
+    border-top: 1px solid #333;
+    padding: 12px 20px;
+    z-index: 1050;
+}
+
+.now-playing-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.now-playing-artwork {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.now-playing-controls {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(50%, -50%);
+}
+
+#playPauseBtn {
+    background: white;
+    color: #000000;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
 }
