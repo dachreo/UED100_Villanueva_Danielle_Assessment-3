@@ -751,3 +751,24 @@ playPauseBtn.addEventListener("click", () => {
         audioPlayer.pause();
     }
 });
+
+// Update the icon based on the audio state
+
+function updatePlayPauseIcon() {
+    const isPlaying = !audioPlayer.paused;
+
+    playPauseBtn.innerHTML = isPlaying
+        ? '<i data-lucide="pause" aria-hidden="true"></i>'
+        : '<i data-lucide="play" aria-hidden="true"></i>';
+    
+    playPauseBtn.setAttribute(
+        "aria-label",
+        isPlaying ? "Pause audio" : "Play audio"
+    );
+
+    lucide.createIcons();
+}
+
+audioPlayer.addEventListener("play", updatePlayPauseIcon);
+audioPlayer.addEventListener("pause", updatePlayPauseIcon);
+audioPlayer.addEventListener("ended", updatePlayPauseIcon);
