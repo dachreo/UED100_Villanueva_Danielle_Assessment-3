@@ -129,7 +129,7 @@ h1, h2, h3, .fw-bold {
 
 #sidebar .ratio, #main .ratio {
     background-color: var(--sp-card) !important;
-    border-radius: 8px !important;
+    border-radius: 8px;
     transition: background-color 0.2s ease, transform 0.2 ease;
     cursor: pointer;
     overflow: hidden;
@@ -526,4 +526,21 @@ h1, h2, h3, .fw-bold {
     font-size: 14px;
     color: #b3b3b3;
     margin-bottom: 0;
+}
+
+/* Artist Title and name data category */
+
+.artist-artwork {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.artist-name {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
 }
